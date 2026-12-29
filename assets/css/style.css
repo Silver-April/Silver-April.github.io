@@ -1,0 +1,373 @@
+/* --------------------------------------------------------------------------
+   Silver April
+   A cover, a name, and four quiet sections waiting for their words.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --paper: #f4f1eb;
+  --ink: #1c1c1a;
+  --ink-soft: #5d5a53;
+  --ink-faint: #8e887d;
+  --gold: #a9854d;
+  --gold-deep: #7d5e30;
+  --line: rgba(28, 28, 26, 0.13);
+  --font-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-roman: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-script: "La Belle Aurore", "Segoe Script", "Bradley Hand", cursive;
+  --maxw: 1340px;
+  --gutter: clamp(1.35rem, 5vw, 4.8rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* fine paper grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background-image: url("../images/grain.png");
+  background-size: 300px 300px;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+p,
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 1.5px solid #a6342f;
+  outline-offset: 0.35rem;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Cover
+   -------------------------------------------------------------------------- */
+
+.cover {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: clamp(1.2rem, 2.5vw, 2.6rem) var(--gutter) clamp(3.5rem, 7vw, 6.5rem);
+}
+
+.cover__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  align-items: center;
+}
+
+.cover__sheet {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(520px, 74svh, 760px);
+  padding: clamp(1.2rem, 2.4vw, 2.4rem) clamp(2.4rem, 3.6vw, 3.8rem) clamp(1.2rem, 2.4vw, 2.4rem) 0;
+  background: var(--paper);
+  box-shadow: 2.2rem 0 4rem -2.6rem rgba(28, 28, 26, 0.23);
+}
+
+.cover__identity {
+  display: flex;
+  gap: clamp(1rem, 2vw, 2rem);
+  align-items: center;
+}
+
+.cover__avatar {
+  flex: none;
+  width: clamp(140px, 13.6vw, 185px);
+}
+
+.cover__avatar img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.95) 74%, transparent 100%);
+  mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.95) 74%, transparent 100%);
+}
+
+.cover__id-text {
+  min-width: 0;
+}
+
+.cover__signature {
+  color: var(--ink);
+  font-family: var(--font-script);
+  font-size: clamp(3rem, 5.4vw, 5.4rem);
+  font-weight: 400;
+  line-height: 0.82;
+  white-space: nowrap;
+  transform: rotate(-2.2deg);
+  transform-origin: left center;
+}
+
+.cover__swash {
+  flex: 0 0 auto;
+  width: clamp(150px, 16vw, 220px);
+  height: auto;
+  margin-left: -0.2rem;
+  color: var(--gold);
+  opacity: 0.62;
+  transform: rotate(-1.4deg);
+}
+
+.cover__swash path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.15;
+}
+
+.cover__nav {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.3rem, 0.65vw, 0.55rem);
+  width: max-content;
+}
+
+.cover__nav a {
+  display: flex;
+  gap: 0.85rem;
+  align-items: baseline;
+  color: var(--ink);
+  font-family: var(--font-roman);
+  font-size: clamp(1.4rem, 2.05vw, 1.95rem);
+  font-style: italic;
+  line-height: 1.1;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.cover__nav a span {
+  color: var(--gold-deep);
+  font-family: var(--font-roman);
+  font-size: 0.48em;
+  font-style: normal;
+  letter-spacing: 0.12em;
+}
+
+.cover__nav a:hover,
+.cover__nav a:focus-visible {
+  color: #a6342f;
+}
+
+.cover__art {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  height: clamp(520px, 72svh, 760px);
+  margin-left: clamp(-8rem, -6vw, -3.2rem);
+  transform: rotate(-1.1deg);
+  transform-origin: center center;
+}
+
+.cover__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 56% 36%;
+  filter: saturate(0.92) contrast(1.01);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 17%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 17%, #000 100%);
+}
+
+/* --------------------------------------------------------------------------
+   Sections — empty shells, ready for copy
+   -------------------------------------------------------------------------- */
+
+.section {
+  padding: clamp(3.2rem, 6vw, 5.8rem) var(--gutter);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1.5rem;
+}
+
+.section__inner {
+  display: grid;
+  grid-template-columns: 4.4rem minmax(0, 1fr);
+  column-gap: 1.5rem;
+  align-items: baseline;
+}
+
+.section__index {
+  color: var(--gold-deep);
+  font-family: var(--font-roman);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  line-height: 1.8;
+}
+
+.section h2 {
+  font-family: var(--font-roman);
+  font-size: clamp(3rem, 4.6vw, 4.8rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.section__content {
+  grid-column: 1 / -1;
+}
+
+/* --------------------------------------------------------------------------
+   Smaller screens
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .cover {
+    min-height: 0;
+    padding-bottom: clamp(2.5rem, 7vw, 4rem);
+  }
+
+  .cover__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cover__sheet {
+    min-height: 0;
+    padding: 0 0 1.4rem;
+    box-shadow: none;
+  }
+
+  .cover__identity {
+    gap: 0.85rem;
+  }
+
+  .cover__avatar {
+    width: clamp(80px, 22vw, 118px);
+  }
+
+  .cover__signature {
+    font-size: clamp(1.55rem, 6.9vw, 2.4rem);
+  }
+
+  .cover__swash {
+    width: clamp(118px, 34vw, 180px);
+  }
+
+  .cover__nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.15rem;
+    margin-top: 1.5rem;
+  }
+
+  .cover__nav a {
+    font-size: 1.05rem;
+  }
+
+  .cover__art {
+    z-index: 1;
+    height: clamp(320px, 62vw, 520px);
+    margin: -2rem 0 0;
+    transform: none;
+  }
+
+  .cover__art img {
+    object-position: 58% 34%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 100%);
+  }
+
+  .section__inner {
+    grid-template-columns: 3.2rem minmax(0, 1fr);
+    column-gap: 1rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .cover {
+    padding-top: 1.6rem;
+  }
+
+  .cover__nav {
+    margin-top: 1.2rem;
+    gap: 0.35rem 0.9rem;
+  }
+
+  .cover__nav a {
+    font-size: 0.98rem;
+  }
+
+  .cover__art {
+    margin-top: -1.4rem;
+  }
+
+  .section {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .section__index {
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  body::before {
+    display: none;
+  }
+}
