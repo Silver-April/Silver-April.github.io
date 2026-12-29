@@ -20,47 +20,77 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preload" href="assets/images/hero.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/images/hero-left-effect.webp" as="image">
   <link rel="preload" href="assets/fonts/la-belle-aurore-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/cormorant-garamond-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-garamond-400-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+
+  <noscript>
+    <style>
+      .viewer__effect,
+      .viewer__shutter,
+      .viewer__handle { display: none !important; }
+    </style>
+  </noscript>
 </head>
 <body id="top">
 
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+
+      <div class="site-id">
+        <figure class="site-id__avatar">
+          <img src="assets/images/avatar.png" alt="Silver April's avatar" width="737" height="616">
+        </figure>
+        <div class="site-id__text">
+          <h1 class="site-id__signature" id="site-name">Silver April</h1>
+          <svg class="site-id__swash" viewBox="0 0 250 14" aria-hidden="true">
+            <path d="M3 9C48 3 82 12 126 6c43-6 82 5 119 0"/>
+          </svg>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#about"><span aria-hidden="true">01</span>about</a>
+        <a href="#notes"><span aria-hidden="true">02</span>notes</a>
+        <a href="#works"><span aria-hidden="true">03</span>works</a>
+        <a href="#contact"><span aria-hidden="true">04</span>contact</a>
+      </nav>
+
+    </div>
+  </header>
+
   <main>
 
-    <section class="cover" aria-labelledby="site-name">
-      <div class="wrap cover__inner">
+    <section class="stage" aria-label="Pencil drawing">
+      <div class="wrap">
+        <figure class="viewer">
+          <img class="viewer__image" src="assets/images/hero.jpg" alt="Pencil sketches by Silver April" width="2263" height="1600" fetchpriority="high">
 
-        <div class="cover__sheet">
-          <div class="cover__identity">
-            <figure class="cover__avatar">
-              <img src="assets/images/avatar.png" alt="Silver April's avatar" width="737" height="616">
-            </figure>
-            <div class="cover__id-text">
-              <h1 class="cover__signature" id="site-name">Silver April</h1>
-              <svg class="cover__swash" viewBox="0 0 250 14" aria-hidden="true">
-                <path d="M3 9C48 3 82 12 126 6c43-6 82 5 119 0"/>
-              </svg>
-            </div>
+          <div class="viewer__effect" aria-hidden="true">
+            <img src="assets/images/hero-left-effect.webp" alt="" width="1132" height="1600">
           </div>
 
-          <nav class="cover__nav" aria-label="Sections">
-            <a href="#about"><span aria-hidden="true">01</span>about</a>
-            <a href="#notes"><span aria-hidden="true">02</span>notes</a>
-            <a href="#works"><span aria-hidden="true">03</span>works</a>
-            <a href="#contact"><span aria-hidden="true">04</span>contact</a>
-          </nav>
-        </div>
+          <!-- Change the seasonal greeting here. -->
+          <div class="viewer__shutter">
+            <p class="viewer__greeting"><span>Season’s</span><span>Greetings</span></p>
+          </div>
 
-        <figure class="cover__art">
-          <img src="assets/images/hero.jpg" alt="Pencil sketches by Silver April" width="2263" height="1600" fetchpriority="high">
+          <div class="viewer__handle" role="slider" tabindex="0"
+               aria-label="Slide the greeting aside to reveal the full drawing"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Half hidden"
+               aria-orientation="horizontal">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12h14M12.5 5.5 19 12l-6.5 6.5"/>
+            </svg>
+          </div>
         </figure>
-
       </div>
     </section>
 
-    <!-- Section bodies are intentionally empty. Add your copy inside each .section__content. -->
+    <!-- Section bodies are intentionally empty. Add copy inside each .section__content. -->
 
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap section__inner">
