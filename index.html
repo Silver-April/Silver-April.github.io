@@ -71,7 +71,7 @@
   <main>
 
     <section class="stage" aria-label="Pencil drawing">
-      <div class="wrap">
+      <div class="wrap stage__wrap">
         <figure class="viewer">
           <img class="viewer__image" src="assets/images/hero.jpg" alt="Pencil sketches by Silver April" width="2263" height="1600" fetchpriority="high" tabindex="-1">
 
@@ -93,6 +93,16 @@
 
           <p class="sr-only" id="viewer-status" aria-live="polite"></p>
         </figure>
+
+        <div class="viewer-actions">
+          <button class="viewer__restore" type="button" hidden title="Restore the dark greeting screen (Esc)" aria-keyshortcuts="Escape">
+            <svg class="viewer__restore-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            <span>Restore</span>
+          </button>
+        </div>
       </div>
     </section>
 

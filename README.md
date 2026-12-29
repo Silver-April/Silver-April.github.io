@@ -24,11 +24,13 @@ is capped at 960px wide.
 - The greeting is a single sentence: “May the light return, and may it find you well.”
 - Choosing either reply (`Same to you` or `Warmest wishes`) slides the black field
   away, clears the left-half effect, and reveals the full drawing.
+- Once open, a `Restore` button appears below the viewer; Escape also restores the
+  dark greeting state.
 - At the same time the page crossfades from black to the drawing's own paper color and
   grain texture. The viewer edge becomes a thin brass frame, so it stays distinct
   against the matched paper.
 - The avatar always uses the original `avatar.png`, unchanged in both themes.
-- The reveal is one-way; reload to see the greeting again.
+- The reveal can be reversed with the restore control; it is no longer one-way.
 - Without JavaScript, the viewer falls back to the full clear drawing.
 
 The greeting and reply labels are in `index.html`, inside `.viewer__message`.
