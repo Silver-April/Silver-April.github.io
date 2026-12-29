@@ -6,6 +6,8 @@
   const image = viewer.querySelector('.viewer__image');
   const replies = [...viewer.querySelectorAll('.viewer__reply')];
   const status = document.querySelector('#viewer-status');
+  const root = document.documentElement;
+  const themeColor = document.querySelector('meta[name="theme-color"]');
 
   let opened = false;
 
@@ -14,6 +16,8 @@
     opened = true;
 
     viewer.classList.add('is-open');
+    root.classList.remove('theme-dark');
+    if (themeColor) themeColor.setAttribute('content', '#e0e0e0');
     replies.forEach((button) => {
       button.disabled = true;
     });

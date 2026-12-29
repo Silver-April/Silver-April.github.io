@@ -16,11 +16,34 @@
   --gold-deep: #7d5e30;
   --red: #a6342f;
   --line: rgba(28, 28, 26, 0.13);
+  --image-paper: #e0e0e0;
+  --t-ink: var(--ink);
+  --t-soft: var(--ink-soft);
+  --t-faint: var(--ink-faint);
+  --t-line: var(--line);
+  --t-number: var(--gold-deep);
+  --t-hover: var(--red);
+  --t-swatch: var(--gold);
+  --t-frame: var(--gold);
+  --t-shadow: 0 2.2rem 4.6rem -2.8rem rgba(0, 0, 0, 0.5);
   --font-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
   --font-roman: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --font-script: "La Belle Aurore", "Segoe Script", "Bradley Hand", cursive;
   --maxw: 1340px;
   --gutter: clamp(1.35rem, 5vw, 4.8rem);
+}
+
+html.theme-dark {
+  --t-ink: var(--ivory);
+  --t-soft: rgba(242, 238, 230, 0.74);
+  --t-faint: rgba(242, 238, 230, 0.5);
+  --t-line: rgba(242, 238, 230, 0.16);
+  --t-number: var(--gold-light);
+  --t-hover: var(--gold-light);
+  --t-swatch: var(--gold-light);
+  --t-frame: #000;
+  --t-shadow: none;
+  color-scheme: dark;
 }
 
 *,
@@ -31,18 +54,25 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--image-paper);
+  transition: background-color 1.05s ease;
+}
+
+html.theme-dark {
+  background-color: #000;
 }
 
 body {
   margin: 0;
   overflow-x: hidden;
-  color: var(--ink);
-  background: var(--paper);
+  color: var(--t-ink);
+  background: transparent;
   font-family: var(--font-serif);
   font-size: 1rem;
   line-height: 1.8;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  transition: color 1.05s ease;
 }
 
 /* fine paper grain */
@@ -56,6 +86,42 @@ body::before {
   background-size: 300px 300px;
   opacity: 0.045;
   mix-blend-mode: multiply;
+}
+
+/* the page starts black, then settles into the drawing's own paper */
+.page-surface {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #000;
+  transition: background-color 1.05s ease;
+}
+
+.page-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/paper-texture.webp");
+  background-repeat: repeat;
+  background-size: 216px 216px;
+  opacity: 1;
+  transition: opacity 1.05s ease;
+}
+
+html:not(.theme-dark) .page-surface {
+  background-color: var(--image-paper);
+}
+
+html.theme-dark .page-surface::after {
+  opacity: 0;
+}
+
+.site-header,
+main {
+  position: relative;
+  z-index: 1;
 }
 
 img,
@@ -136,11 +202,9 @@ button:focus-visible {
 }
 
 .site-id__avatar img {
+  display: block;
   width: 100%;
   height: auto;
-  mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.95) 74%, transparent 100%);
-  mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.95) 74%, transparent 100%);
 }
 
 .site-id__text {
@@ -149,7 +213,7 @@ button:focus-visible {
 }
 
 .site-id__signature {
-  color: var(--ink);
+  color: var(--t-ink);
   font-family: var(--font-script);
   font-size: clamp(3rem, 5vw, 5.4rem);
   font-weight: 400;
@@ -157,25 +221,28 @@ button:focus-visible {
   white-space: nowrap;
   transform: rotate(-2.2deg);
   transform-origin: left center;
+  transition: color 1.05s ease;
 }
 
 .site-id__swash {
   width: clamp(156px, 16vw, 225px);
   height: auto;
   margin: 0.48rem 0 0 0.15rem;
-  color: var(--gold);
+  color: var(--t-swatch);
   opacity: 0.62;
   transform: rotate(-1.4deg);
+  transition: color 1.05s ease;
 }
 
 .site-id__bio {
   margin-top: 0.7rem;
-  color: var(--ink-soft);
+  color: var(--t-soft);
   font-family: var(--font-serif);
   font-size: clamp(0.88rem, 0.92vw, 0.96rem);
   line-height: 1.55;
   letter-spacing: 0.015em;
   max-width: 31rem;
+  transition: color 1.05s ease;
 }
 
 .site-id__bio span,
@@ -185,9 +252,10 @@ button:focus-visible {
 
 .site-id__bio em {
   margin-top: 0.18rem;
-  color: var(--ink);
+  color: var(--t-ink);
   font-family: var(--font-roman);
   font-style: italic;
+  transition: color 1.05s ease;
 }
 
 .site-id__swash path {
@@ -210,21 +278,22 @@ button:focus-visible {
   display: inline-flex;
   gap: 0.4rem;
   align-items: baseline;
-  color: var(--ink);
+  color: var(--t-ink);
   font-family: var(--font-roman);
   font-size: clamp(0.98rem, 1.2vw, 1.18rem);
   font-style: italic;
   line-height: 1.2;
   text-decoration: none;
-  transition: color 0.25s ease;
+  transition: color 0.55s ease;
 }
 
 .site-nav a span {
-  color: var(--gold-deep);
+  color: var(--t-number);
   font-family: var(--font-roman);
   font-size: 0.65em;
   font-style: normal;
   letter-spacing: 0.1em;
+  transition: color 1.05s ease;
 }
 
 .site-nav a::after {
@@ -242,7 +311,7 @@ button:focus-visible {
 
 .site-nav a:hover,
 .site-nav a:focus-visible {
-  color: var(--red);
+  color: var(--t-hover);
 }
 
 .site-nav a:hover::after,
@@ -260,12 +329,13 @@ button:focus-visible {
 
 .viewer {
   position: relative;
-  width: min(100%, 1080px);
+  width: min(100%, 960px);
   margin-inline: auto;
   overflow: hidden;
   background: var(--black);
-  border: 6px solid var(--black);
-  box-shadow: 0 2.4rem 4.8rem -2.8rem rgba(0, 0, 0, 0.55);
+  border: 2px solid var(--t-frame);
+  box-shadow: var(--t-shadow);
+  transition: border-color 1.05s ease, box-shadow 1.05s ease;
 }
 
 .viewer__image {
@@ -335,7 +405,7 @@ button:focus-visible {
 .viewer__greeting {
   color: var(--ivory);
   font-family: var(--font-script);
-  font-size: clamp(2.1rem, 5.4vw, 5.1rem);
+  font-size: clamp(2rem, 4.4vw, 4rem);
   font-weight: 400;
   line-height: 0.86;
   letter-spacing: 0;
@@ -391,8 +461,9 @@ button:focus-visible {
 
 .section {
   padding: clamp(3.2rem, 6vw, 5.8rem) var(--gutter);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--t-line);
   scroll-margin-top: 1.5rem;
+  transition: border-color 1.05s ease;
 }
 
 .section__inner {
@@ -403,11 +474,12 @@ button:focus-visible {
 }
 
 .section__index {
-  color: var(--gold-deep);
+  color: var(--t-number);
   font-family: var(--font-roman);
   font-size: 0.78rem;
   letter-spacing: 0.12em;
   line-height: 1.8;
+  transition: color 1.05s ease;
 }
 
 .section h2 {
@@ -426,10 +498,11 @@ button:focus-visible {
 .about__copy {
   max-width: 46rem;
   margin-top: clamp(1.8rem, 3.2vw, 2.8rem);
-  color: var(--ink-soft);
+  color: var(--t-soft);
   font-family: var(--font-serif);
   font-size: clamp(1.06rem, 1.25vw, 1.2rem);
   line-height: 1.95;
+  transition: color 1.05s ease;
 }
 
 .about__copy p {
@@ -477,7 +550,7 @@ button:focus-visible {
   }
 
   .viewer__greeting {
-    font-size: clamp(2.1rem, 6.6vw, 4.4rem);
+    font-size: clamp(1.9rem, 6.2vw, 4rem);
   }
 
   .section__inner {
@@ -510,8 +583,7 @@ button:focus-visible {
   }
 
   .viewer {
-    border-width: 4px;
-    box-shadow: 0 1.4rem 3rem -2rem rgba(0, 0, 0, 0.5);
+    border-width: 2px;
   }
 
   .viewer__cover {
@@ -523,7 +595,7 @@ button:focus-visible {
   }
 
   .viewer__greeting {
-    font-size: clamp(1.4rem, 7.6vw, 3rem);
+    font-size: clamp(1.35rem, 7vw, 3rem);
   }
 
   .viewer__replies {
@@ -566,11 +638,24 @@ button:focus-visible {
 }
 
 @media print {
+  html,
+  html.theme-dark {
+    --t-ink: var(--ink);
+    --t-soft: var(--ink-soft);
+    --t-line: var(--line);
+    --t-number: var(--gold-deep);
+    --t-swatch: var(--gold);
+    --t-frame: transparent;
+    --t-shadow: none;
+    background: #fff !important;
+  }
+
   body {
     background: #fff;
   }
 
   body::before,
+  .page-surface,
   .viewer__effect,
   .viewer__cover,
   .site-nav {
