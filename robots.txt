@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://silver-april.github.io/sitemap.xml
