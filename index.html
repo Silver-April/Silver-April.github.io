@@ -30,8 +30,7 @@
   <noscript>
     <style>
       .viewer__effect,
-      .viewer__shutter,
-      .viewer__handle { display: none !important; }
+      .viewer__cover { display: none !important; }
     </style>
   </noscript>
 </head>
@@ -67,25 +66,25 @@
     <section class="stage" aria-label="Pencil drawing">
       <div class="wrap">
         <figure class="viewer">
-          <img class="viewer__image" src="assets/images/hero.jpg" alt="Pencil sketches by Silver April" width="2263" height="1600" fetchpriority="high">
+          <img class="viewer__image" src="assets/images/hero.jpg" alt="Pencil sketches by Silver April" width="2263" height="1600" fetchpriority="high" tabindex="-1">
 
           <div class="viewer__effect" aria-hidden="true">
-            <img src="assets/images/hero-left-effect.webp" alt="" width="1132" height="1600">
+            <img src="assets/images/hero-left-effect.webp" alt="" width="1131" height="1600">
           </div>
 
-          <!-- Change the seasonal greeting here. -->
-          <div class="viewer__shutter">
-            <p class="viewer__greeting"><span>Season’s</span><span>Greetings</span></p>
+          <!-- Change the seasonal greeting and replies here. -->
+          <div class="viewer__cover">
+            <div class="viewer__message">
+              <p class="viewer__greeting" id="viewer-greeting"><span>Season’s</span><span>Greetings</span></p>
+              <div class="viewer__replies" role="group" aria-labelledby="viewer-greeting">
+                <button class="viewer__reply" type="button">Same to you</button>
+                <span class="viewer__or" aria-hidden="true">or</span>
+                <button class="viewer__reply" type="button">Warmest wishes</button>
+              </div>
+            </div>
           </div>
 
-          <div class="viewer__handle" role="slider" tabindex="0"
-               aria-label="Slide the greeting aside to reveal the full drawing"
-               aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Half hidden"
-               aria-orientation="horizontal">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 12h14M12.5 5.5 19 12l-6.5 6.5"/>
-            </svg>
-          </div>
+          <p class="sr-only" id="viewer-status" aria-live="polite"></p>
         </figure>
       </div>
     </section>
