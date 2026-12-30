@@ -4,9 +4,9 @@ Personal site for Silver April, published with GitHub Pages.
 
 ## Structure
 
-- `index.html` — dark/light shell, bio header, drawing viewer, navigation, and sections.
-- `assets/css/style.css` — layout, typography, viewer, cover, theme transition and greeting.
-- `assets/js/main.js` — opens the full drawing and switches the page to its paper theme.
+- `index.html` — dark/light shell, bio header, drawing viewer, navigation, sections.
+- `assets/css/style.css` — layout, typography, viewer, theme transition, works tabs and side nav.
+- `assets/js/main.js` — viewer reveal/restore, works tabs and collapsible side navigation.
 - `assets/fonts/` — self-hosted Cormorant Garamond and La Belle Aurore.
 - `assets/images/` — original avatar, full drawing, left-half effect image,
   page paper texture, favicon, grain.
@@ -35,11 +35,20 @@ is capped at 960px wide.
 
 The greeting and reply labels are in `index.html`, inside `.viewer__message`.
 
-## Content
+## Navigation and content
 
-The header carries the large signature and an English bio. The `about` section holds
-the owner's personal statement translated into English. The `notes`, `works`, and
-`contact` sections remain empty.
+- The header carries the large signature and an English bio.
+- `about` holds the owner's personal statement translated into English.
+- `works` has top-level tabs `text`, `visual`, and `other`. `text` contains `papers`
+  and `reflections`; `visual` contains `drawing` and `photography`; `other` is empty.
+  The works header also carries the `NO AIGC` stamp and the line
+  “AIGC is not accepted here.”
+- `oc` is a reserved empty showcase stage for a future OC interaction. Its content and
+  interaction are not designed yet.
+- `contact` contains the mailto link to `silver_april@outlook.com`.
+- `notes` was removed; the numbered sections are `about`, `works`, `oc`, `contact`.
+- A collapsible left `index` rail provides a placeholder side navigation on desktop.
+  It is hidden below 900px for now.
 
 ## Local preview
 

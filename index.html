@@ -60,13 +60,26 @@
 
       <nav class="site-nav" aria-label="Sections">
         <a href="#about"><span aria-hidden="true">01</span>about</a>
-        <a href="#notes"><span aria-hidden="true">02</span>notes</a>
-        <a href="#works"><span aria-hidden="true">03</span>works</a>
+        <a href="#works"><span aria-hidden="true">02</span>works</a>
+        <a href="#oc"><span aria-hidden="true">03</span>oc</a>
         <a href="#contact"><span aria-hidden="true">04</span>contact</a>
       </nav>
 
     </div>
   </header>
+
+  <aside class="side-nav" id="side-nav" aria-label="Side navigation">
+    <button class="side-nav__toggle" type="button" aria-expanded="false" aria-controls="side-nav-panel" aria-label="Open side navigation" title="Open side navigation">
+      <span class="side-nav__word side-nav__word--open">index</span>
+      <span class="side-nav__word side-nav__word--close">close</span>
+    </button>
+    <nav class="side-nav__panel" id="side-nav-panel" aria-label="Section navigation" aria-hidden="true" inert>
+      <a href="#about"><span aria-hidden="true">01</span>about</a>
+      <a href="#works"><span aria-hidden="true">02</span>works</a>
+      <a href="#oc"><span aria-hidden="true">03</span>oc</a>
+      <a href="#contact"><span aria-hidden="true">04</span>contact</a>
+    </nav>
+  </aside>
 
   <main>
 
@@ -106,8 +119,6 @@
       </div>
     </section>
 
-    <!-- Section bodies are intentionally empty. Add copy inside each .section__content. -->
-
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap section__inner">
         <span class="section__index" aria-hidden="true">01</span>
@@ -120,19 +131,58 @@
       </div>
     </section>
 
-    <section class="section" id="notes" aria-labelledby="notes-title">
+    <section class="section" id="works" aria-labelledby="works-title">
       <div class="wrap section__inner">
         <span class="section__index" aria-hidden="true">02</span>
-        <h2 id="notes-title">notes</h2>
-        <div class="section__content"></div>
+        <h2 id="works-title">works</h2>
+        <div class="section__content works__copy">
+          <div class="works-head">
+            <div class="works-tabs" role="tablist" aria-label="Works categories">
+              <button class="works-tab" type="button" role="tab" id="works-tab-text" aria-controls="works-panel-text" aria-selected="true" tabindex="0">text</button>
+              <button class="works-tab" type="button" role="tab" id="works-tab-visual" aria-controls="works-panel-visual" aria-selected="false" tabindex="-1">visual</button>
+              <button class="works-tab" type="button" role="tab" id="works-tab-other" aria-controls="works-panel-other" aria-selected="false" tabindex="-1">other</button>
+            </div>
+            <p class="works-stance">
+              <span class="works-stance__stamp">No AIGC</span>
+              <span class="works-stance__text">AIGC is not accepted here.</span>
+            </p>
+          </div>
+
+          <div class="works-panel" id="works-panel-text" role="tabpanel" aria-labelledby="works-tab-text" tabindex="0">
+            <div class="works-subtabs" role="tablist" aria-label="Text categories">
+              <button class="works-subtab" type="button" role="tab" id="works-tab-papers" aria-controls="works-panel-papers" aria-selected="true" tabindex="0">papers</button>
+              <button class="works-subtab" type="button" role="tab" id="works-tab-reflections" aria-controls="works-panel-reflections" aria-selected="false" tabindex="-1">reflections</button>
+            </div>
+            <div class="works-subpanel" id="works-panel-papers" role="tabpanel" aria-labelledby="works-tab-papers" tabindex="0"></div>
+            <div class="works-subpanel" id="works-panel-reflections" role="tabpanel" aria-labelledby="works-tab-reflections" tabindex="0" hidden></div>
+          </div>
+
+          <div class="works-panel" id="works-panel-visual" role="tabpanel" aria-labelledby="works-tab-visual" tabindex="0" hidden>
+            <div class="works-subtabs" role="tablist" aria-label="Visual categories">
+              <button class="works-subtab" type="button" role="tab" id="works-tab-drawing" aria-controls="works-panel-drawing" aria-selected="true" tabindex="0">drawing</button>
+              <button class="works-subtab" type="button" role="tab" id="works-tab-photography" aria-controls="works-panel-photography" aria-selected="false" tabindex="-1">photography</button>
+            </div>
+            <div class="works-subpanel" id="works-panel-drawing" role="tabpanel" aria-labelledby="works-tab-drawing" tabindex="0"></div>
+            <div class="works-subpanel" id="works-panel-photography" role="tabpanel" aria-labelledby="works-tab-photography" tabindex="0" hidden></div>
+          </div>
+
+          <div class="works-panel works-panel--other" id="works-panel-other" role="tabpanel" aria-labelledby="works-tab-other" tabindex="0" hidden></div>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="works" aria-labelledby="works-title">
+    <section class="section" id="oc" aria-labelledby="oc-title">
       <div class="wrap section__inner">
         <span class="section__index" aria-hidden="true">03</span>
-        <h2 id="works-title">works</h2>
-        <div class="section__content"></div>
+        <h2 id="oc-title">oc</h2>
+        <div class="section__content oc__copy">
+          <div class="oc-stage" aria-label="OC showcase placeholder">
+            <p class="oc-stage__note">
+              <span class="oc-stage__title">OC showcase</span>
+              <em>interaction pending</em>
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -140,7 +190,9 @@
       <div class="wrap section__inner">
         <span class="section__index" aria-hidden="true">04</span>
         <h2 id="contact-title">contact</h2>
-        <div class="section__content"></div>
+        <div class="section__content contact__copy">
+          <p><a href="mailto:silver_april@outlook.com">silver_april@outlook.com</a></p>
+        </div>
       </div>
     </section>
 
