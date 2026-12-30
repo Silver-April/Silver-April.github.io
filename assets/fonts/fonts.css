@@ -42,3 +42,31 @@
   font-display: swap;
   src: url("./cormorant-garamond-500-normal.woff2") format('woff2');
 }
+
+/* Instrument Sans 400–600 normal (variable) */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("./instrument-sans-400-600-normal.woff2") format('woff2');
+}
+
+/* IBM Plex Mono 400 normal */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./ibm-plex-mono-400-normal.woff2") format('woff2');
+}
+
+/* IBM Plex Mono 500 normal */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./ibm-plex-mono-500-normal.woff2") format('woff2');
+}

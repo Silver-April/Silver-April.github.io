@@ -7,7 +7,8 @@ Personal site for Silver April, published with GitHub Pages.
 - `index.html` — dark/light shell, bio header, drawing viewer, navigation, sections.
 - `assets/css/style.css` — layout, typography, viewer, theme transition, works tabs and side nav.
 - `assets/js/main.js` — viewer reveal/restore, works tabs and collapsible side navigation.
-- `assets/fonts/` — self-hosted Cormorant Garamond and La Belle Aurore.
+- `assets/fonts/` — self-hosted La Belle Aurore, Cormorant Garamond,
+  Instrument Sans and IBM Plex Mono.
 - `assets/images/` — original avatar, full drawing, left-half effect image,
   page paper texture, favicon, grain.
 
@@ -20,7 +21,8 @@ is capped at 960px wide.
   the surrounding interface.
 - The left half has a separate processed overlay with vignette, chromatic fringing,
   and a fade into the black cover.
-- The right half is a pure black field carrying the floating greeting and two replies.
+- The right half is a pure black field carrying the floating greeting and two large
+  guided reply choices.
 - The greeting is a single sentence: “May the light return, and may it find you well.”
 - Choosing either reply (`Same to you` or `Warmest wishes`) slides the black field
   away, clears the left-half effect, and reveals the full drawing.
@@ -34,6 +36,13 @@ is capped at 960px wide.
 - Without JavaScript, the viewer falls back to the full clear drawing.
 
 The greeting and reply labels are in `index.html`, inside `.viewer__message`.
+
+## Typography
+
+- `La Belle Aurore` — signature and greeting.
+- `Cormorant Garamond` — section titles, bio quote and long-form writing.
+- `Instrument Sans` — navigation, works tabs, guided replies, side rail and utility controls.
+- `IBM Plex Mono` — section indices, works subcategories, AIGC stamp and contact email.
 
 ## Navigation and content
 
