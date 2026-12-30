@@ -15,7 +15,7 @@ Personal site for Silver April, published with GitHub Pages.
 ## Drawing viewer
 
 The artwork uses its native 2263 × 1600 aspect ratio and is never cropped. The viewer
-is capped at 960px wide.
+is capped at 920px wide.
 
 - The page starts black, with ivory type and the right-half black field blending into
   the surrounding interface.
@@ -51,10 +51,12 @@ The greeting and reply labels are in `index.html`, inside `.viewer__message`.
 - `works` has top-level tabs `text`, `visual`, and `other`. `text` contains `papers`
   and `reflections`; `visual` contains `drawing` and `photography`; `other` is empty.
   The works header also carries the `NO AIGC` stamp and the line
-  “AIGC is not accepted here.”
-- `oc` is a reserved empty showcase stage for a future OC interaction. Its content and
-  interaction are not designed yet.
-- `contact` contains the mailto link to `silver_april@outlook.com`.
+  “AIGC is not accepted here.” Its content area is deliberately tall and its tabs are
+  larger to leave room for future work entries and selection links.
+- `oc` is a reserved empty showcase stage for a future OC interaction. Its stage and
+  section padding are deliberately generous for later design work.
+- `contact` contains the mailto link to `silver_april@outlook.com`; on wide screens the
+  heading and email sit on one line to keep the section short.
 - `notes` was removed; the numbered sections are `about`, `works`, `oc`, `contact`.
 - A collapsible left `index` rail provides a placeholder side navigation on desktop.
   It is hidden below 900px for now.

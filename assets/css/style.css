@@ -35,6 +35,7 @@
   --font-sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
   --maxw: 1340px;
+  --viewer-width: 920px;
   --gutter: clamp(1.35rem, 5vw, 4.8rem);
 }
 
@@ -476,7 +477,7 @@ button:focus-visible {
   position: absolute;
   top: calc(100% + 1.1rem);
   left: 50%;
-  width: min(100%, 960px);
+  width: min(100%, var(--viewer-width));
   display: flex;
   justify-content: flex-end;
   transform: translateX(-50%);
@@ -524,7 +525,7 @@ button:focus-visible {
 
 .viewer {
   position: relative;
-  width: min(100%, 960px);
+  width: min(100%, var(--viewer-width));
   margin-inline: auto;
   overflow: hidden;
   background: var(--black);
@@ -600,7 +601,7 @@ button:focus-visible {
 .viewer__greeting {
   color: var(--ivory);
   font-family: var(--font-script);
-  font-size: clamp(2rem, 4.4vw, 4rem);
+  font-size: clamp(2rem, 4.2vw, 3.65rem);
   font-weight: 400;
   line-height: 0.86;
   letter-spacing: 0;
@@ -692,6 +693,12 @@ button:focus-visible {
   transition: border-color 1.05s ease;
 }
 
+#works,
+#oc {
+  padding-top: clamp(4.4rem, 7.5vw, 7.4rem);
+  padding-bottom: clamp(4.4rem, 7.5vw, 7.4rem);
+}
+
 .section__inner {
   display: grid;
   grid-template-columns: 4.4rem minmax(0, 1fr);
@@ -748,7 +755,7 @@ button:focus-visible {
 }
 
 .works__copy {
-  max-width: 50rem;
+  max-width: 56rem;
 }
 
 .works-head {
@@ -757,7 +764,7 @@ button:focus-visible {
   gap: 1rem 2rem;
   align-items: flex-end;
   justify-content: space-between;
-  padding-bottom: 0.85rem;
+  padding-bottom: 1rem;
   border-bottom: 1px solid var(--t-line);
   transition: border-color 1.05s ease;
 }
@@ -770,10 +777,10 @@ button:focus-visible {
 }
 
 .works-tab {
-  padding: 0 0 0.3rem;
+  padding: 0 0 0.38rem;
   color: var(--t-soft);
   font-family: var(--font-sans);
-  font-size: clamp(1.15rem, 1.65vw, 1.45rem);
+  font-size: clamp(1.2rem, 1.75vw, 1.55rem);
   font-style: normal;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -827,8 +834,8 @@ button:focus-visible {
 }
 
 .works-panel {
-  min-height: clamp(7rem, 10vw, 9rem);
-  margin-top: 1.25rem;
+  min-height: clamp(9rem, 14vw, 12.5rem);
+  margin-top: 1.4rem;
 }
 
 .works-subtabs {
@@ -839,10 +846,10 @@ button:focus-visible {
 }
 
 .works-subtab {
-  padding: 0.15rem 0 0.28rem;
+  padding: 0.2rem 0 0.38rem;
   color: var(--t-soft);
   font-family: var(--font-mono);
-  font-size: clamp(0.72rem, 0.88vw, 0.84rem);
+  font-size: clamp(0.78rem, 0.95vw, 0.9rem);
   font-style: normal;
   font-weight: 400;
   letter-spacing: 0.02em;
@@ -862,17 +869,17 @@ button:focus-visible {
 }
 
 .works-subpanel {
-  min-height: clamp(5rem, 8vw, 7rem);
+  min-height: clamp(7rem, 10vw, 9rem);
 }
 
 .oc__copy {
-  max-width: 50rem;
+  max-width: 56rem;
 }
 
 .oc-stage {
   display: grid;
   place-items: center;
-  min-height: clamp(13rem, 25vw, 19rem);
+  min-height: clamp(16rem, 26vw, 24rem);
   padding: 2rem;
   border: 1px dashed var(--t-line);
   transition: border-color 1.05s ease;
@@ -908,6 +915,25 @@ button:focus-visible {
 
 .contact__copy {
   font-family: var(--font-serif);
+}
+
+#contact {
+  padding-top: clamp(1.6rem, 2.6vw, 2.6rem);
+  padding-bottom: clamp(2.4rem, 4vw, 4rem);
+}
+
+#contact .section__inner {
+  grid-template-columns: 4.4rem auto minmax(0, 1fr);
+  column-gap: clamp(1rem, 2vw, 1.8rem);
+}
+
+#contact .section__content {
+  grid-column: 3;
+}
+
+#contact .contact__copy {
+  min-width: 0;
+  margin-top: 0;
 }
 
 .contact__copy a {
@@ -977,6 +1003,11 @@ button:focus-visible {
 
   .section__inner {
     grid-template-columns: 3.2rem minmax(0, 1fr);
+    column-gap: 1rem;
+  }
+
+  #contact .section__inner {
+    grid-template-columns: 3.2rem auto minmax(0, 1fr);
     column-gap: 1rem;
   }
 }
@@ -1051,6 +1082,26 @@ button:focus-visible {
   .section {
     padding-top: 2.5rem;
     padding-bottom: 2.5rem;
+  }
+
+  #works,
+  #oc {
+    padding-top: 3.2rem;
+    padding-bottom: 3.2rem;
+  }
+
+  #contact {
+    padding-top: 1.4rem;
+    padding-bottom: 2rem;
+  }
+
+  #contact .section__inner {
+    grid-template-columns: 3.2rem minmax(0, 1fr);
+  }
+
+  #contact .section__content {
+    grid-column: 2 / -1;
+    margin-top: 0.6rem;
   }
 
   .section__index {
